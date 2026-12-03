@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://dualscan.cloud/">
   <meta property="og:url" content="https://dualscan.cloud/">
   <meta property="og:image" content="https://dualscan.cloud/assets/dualscan-usb-c.png?v=e9586e766d90">
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=oem-stack-1.0.0">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=oem-stack-adb">
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -53,13 +53,22 @@
     </div>
     <div class="oem-stack-setup">
       <h3>Launch from your USB-C drive</h3>
-      <p>Extract the ZIP, copy <code>DUALSCAN_OS</code> to an exFAT USB-C drive, then open the launcher for your computer from that folder.</p>
+      <p>Extract the ZIP, copy <code>DUALSCAN_OS</code> to an exFAT USB-C drive, then open the launcher for your computer from that folder. <a class="oem-adb-link" href="#android-adb">Android USB setup <span aria-hidden="true">↓</span></a></p>
       <ul class="oem-stack-platforms">
         <li><strong>macOS</strong><span>Double-click <code>Launch Dualscan OS.command</code></span></li>
         <li><strong>Windows</strong><span>Double-click <code>Launch Dualscan OS.cmd</code></span></li>
         <li><strong>Linux</strong><span>Use the file manager’s run action on <code>Launch Dualscan OS.sh</code></span></li>
       </ul>
-      <p>Enable USB debugging on your Android phone and connect it to the computer with a data cable. In the installer, choose <strong>Connect device</strong>, approve the prompt on your phone, and confirm deployment of your selected apps.</p>
+      <section id="android-adb" class="oem-adb" aria-labelledby="androidAdbTitle" tabindex="-1">
+        <h3 id="androidAdbTitle">Connect Android over USB ADB</h3>
+        <ol class="oem-adb-steps">
+          <li><strong>Enable Developer options</strong><p>On a Pixel or similar Android phone, open <strong>Settings → About phone</strong>. On a Samsung Galaxy, open <strong>Settings → About phone → Software information</strong>. Tap <strong>Build number</strong> seven times and enter your PIN if prompted.</p></li>
+          <li><strong>Turn on USB debugging</strong><p>Open <strong>Developer options</strong> in Settings and switch on <strong>USB debugging</strong>. On some phones, Developer options is under <strong>System</strong>.</p></li>
+          <li><strong>Connect and authorize</strong><p>Plug the unlocked phone into your computer with a USB data cable. In the Chrome installer, choose <strong>Connect device</strong> and select your phone. Tap <strong>Allow</strong> on the phone when the USB debugging prompt appears for this connection.</p></li>
+          <li><strong>Install your apps</strong><p>Select the apps you want, choose <strong>Deploy OEM Stack</strong>, and confirm the installation.</p></li>
+        </ol>
+        <p class="oem-adb-help"><a class="oem-adb-link" href="https://developer.android.com/studio/debug/dev-options">Android’s Developer options guide <span aria-hidden="true">↗</span></a></p>
+      </section>
     </div>
   </div>
 </section>

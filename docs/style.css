@@ -131,6 +131,26 @@
 }
 .oem-stack-platforms span { color: #475d63; font-size: 12px; }
 .oem-stack-platforms code { color: #24393e; overflow-wrap: anywhere; }
+.oem-adb {
+  margin-top: 26px;
+  padding: clamp(16px, 2.6vw, 30px);
+  border: 1px solid #d4e2e6;
+  border-radius: 9px;
+  background: #f5fafb;
+}
+.oem-adb:focus-visible { outline: 3px solid #0879ff; outline-offset: 4px; }
+.oem-adb-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 36px;
+  margin: 16px 0;
+  padding-inline-start: 24px;
+}
+.oem-adb-steps li { padding-inline-start: 4px; }
+.oem-adb-steps li::marker { color: #215b56; font-weight: 700; }
+.oem-adb-steps p { margin-top: 3px; color: #475d63; font-size: 14px; }
+.oem-adb-help { font-size: 13px; }
+.oem-adb-link { color: #215b56; font-weight: 650; text-underline-offset: 3px; }
 
 @media (max-width: 800px) {
   .oem-stack { margin-top: 30px; }
@@ -140,4 +160,5 @@
 }
 @media (max-width: 600px) {
   .oem-stack-platforms { grid-template-columns: 1fr; gap: 8px; }
+  .oem-adb-steps { grid-template-columns: 1fr; gap: 14px; }
 }
