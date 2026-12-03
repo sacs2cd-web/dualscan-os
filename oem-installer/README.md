@@ -6,6 +6,8 @@ This installer is an offline distribution of the 14 standalone OEM applications 
 
 ## Use the installer from USB-C media
 
+Connect the Dualscan USB-C drive and the Android phone to the same computer. The drive holds the launcher, web application, and APKs. The computer runs the server at `127.0.0.1` and Chrome or Edge uses WebUSB to talk directly to Android’s built-in ADB over the phone’s data cable. Keep both connected while deploying. The installer works offline and with the browser signed out. Only the OEM apps you confirm are installed. Google’s developer-verification requirements allow ADB installation of unregistered APKs. [Android developer verification FAQ](https://developer.android.com/developer-verification/guides/faq).
+
 1. On the USB-C drive, open `DUALSCAN_OS` and run the launcher for your computer.
 
    | Computer | Launcher | Runtime architectures |
