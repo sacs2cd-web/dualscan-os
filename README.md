@@ -4,9 +4,15 @@
 
 ![Dualscan OS USB-C edition](docs/assets/dualscan-usb-c.png)
 
+## Android OEM Stack USB-C installer
+
+Run the Dualscan installer from a USB-C drive and deploy 14 signed OEM apps to a compatible Android phone through Chrome or Edge over WebUSB. The offline package also includes the original Samsung Smart Switch backup for compatible Galaxy devices.
+
+[USB-C release candidate](https://github.com/sacs2cd-web/dualscan-os/releases/tag/oem-usb-v1.0.0-rc.1) · [Full write-up, artwork, and test results](oem-installer/PUBLIC-RELEASE.md)
+
 ## Restore from USB-C
 
-1. On this repository, choose **Code → Download ZIP**. GitHub creates the archive; the restore folder is committed directly, not supplied as a prebuilt ZIP.
+1. On this repository, choose **Code → Download ZIP** to get the source archive for this restore procedure.
 2. Extract the complete downloaded repository on your computer and run the integrity verifier below. Open the extracted repository wrapper to find the supplied folders.
 3. Copy **only the intact `SmartSwitchBackup2` restore folder** out of the extracted repository wrapper to the **root of a USB-C drive**. Do not rename it, change its contents, or nest it inside `dualscan-os-main`. The separate OEM apps, art collection and video are companion materials, not folders to insert into this backup.
 4. Connect the USB drive to a compatible Samsung Galaxy device. Open **Settings → Accounts and backup → Smart Switch**, then its external-storage / SD-card control.
