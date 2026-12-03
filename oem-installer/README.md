@@ -4,6 +4,8 @@
 
 Deploy 14 standalone OEM apps from a macOS, Windows, or Linux computer running Google Chrome. The USB-C package also includes the original October 26, 2026 Samsung Smart Switch export.
 
+The [native Mac launcher](macos/README.md) is a Finder app for the v1.0.0 USB-C media. It can open the matching media beside the app or use a folder you select.
+
 ## Use the installer from USB-C media
 
 Use a computer with Google Chrome already installed. Connect the Dualscan USB-C drive and the Android phone to that computer. The launcher serves the installer at `127.0.0.1` and opens Chrome. Chrome uses WebUSB to connect to Android’s built-in ADB through the phone’s data cable. Keep both connected while deploying. The installer works offline and with Chrome signed out. Only the OEM apps you confirm are installed. Google’s developer-verification requirements allow ADB installation of unregistered APKs. [Android developer verification FAQ](https://developer.android.com/developer-verification/guides/faq).

@@ -16,32 +16,55 @@ import (
 	"time"
 )
 
+type runtimeOptions struct {
+	port      int
+	noBrowser bool
+	mediaRoot string
+	printURL  bool
+}
+
 func main() {
 	log.SetFlags(0)
-	port := flag.Int("port", 8765, "preferred localhost port (0 chooses an available port)")
-	noBrowser := flag.Bool("no-browser", false, "start without opening Google Chrome")
+	var options runtimeOptions
+	flag.IntVar(&options.port, "port", 8765, "preferred localhost port (0 chooses an available port)")
+	flag.BoolVar(&options.noBrowser, "no-browser", false, "start without opening Google Chrome")
+	flag.StringVar(&options.mediaRoot, "media-root", "", "absolute path to the DUALSCAN_OS media directory")
+	flag.BoolVar(&options.printURL, "print-url", false, "write the ready localhost URL to standard output")
 	flag.Parse()
-	if flag.NArg() != 0 || *port < 0 || *port > 65535 {
+	if flag.NArg() != 0 || options.port < 0 || options.port > 65535 {
 		log.Fatal("Use --help for the supported launcher options.")
 	}
-	if err := run(*port, *noBrowser); err != nil {
+	if err := run(options); err != nil {
 		log.Fatal(err)
 	}
 	log.Print("Dualscan runtime stopped. Eject the USB drive using your operating system.")
 }
 
-func run(port int, noBrowser bool) error {
-	executable, err := os.Executable()
-	if err != nil {
-		return fmt.Errorf("locate runtime: %w", err)
+func openMediaRoot(mediaRoot string) (*os.Root, error) {
+	if mediaRoot == "" {
+		executable, err := os.Executable()
+		if err != nil {
+			return nil, fmt.Errorf("locate runtime: %w", err)
+		}
+		executable, err = filepath.EvalSymlinks(executable)
+		if err != nil {
+			return nil, fmt.Errorf("resolve runtime location: %w", err)
+		}
+		mediaRoot = filepath.Dir(filepath.Dir(executable))
+	} else if !filepath.IsAbs(mediaRoot) {
+		return nil, errors.New("--media-root must be an absolute directory path")
 	}
-	executable, err = filepath.EvalSymlinks(executable)
+	root, err := os.OpenRoot(mediaRoot)
 	if err != nil {
-		return fmt.Errorf("resolve runtime location: %w", err)
+		return nil, fmt.Errorf("open USB media: %w", err)
 	}
-	root, err := os.OpenRoot(filepath.Dir(filepath.Dir(executable)))
+	return root, nil
+}
+
+func run(options runtimeOptions) error {
+	root, err := openMediaRoot(options.mediaRoot)
 	if err != nil {
-		return fmt.Errorf("open USB media: %w", err)
+		return err
 	}
 	defer root.Close()
 	media, err := loadMedia(root, releaseManifestSHA256)
@@ -49,10 +72,11 @@ func run(port int, noBrowser bool) error {
 		return err
 	}
 
-	listener, err := listenLoopback(port)
+	listener, err := listenLoopback(options.port)
 	if err != nil {
 		return fmt.Errorf("start localhost server: %w", err)
 	}
+	defer listener.Close()
 	host := listener.Addr().String()
 	url := "http://" + host + "/"
 
@@ -77,7 +101,12 @@ func run(port int, noBrowser bool) error {
 	log.Printf("Dualscan™ OS USB-C Media Edition %s", media.catalog.Release)
 	log.Printf("Open %s in Google Chrome.", url)
 	log.Print("Choose Stop installer in Chrome or press Ctrl+C to stop.")
-	if !noBrowser {
+	if options.printURL {
+		if _, err := fmt.Fprintln(os.Stdout, url); err != nil {
+			return fmt.Errorf("write localhost URL: %w", err)
+		}
+	}
+	if !options.noBrowser {
 		go func() {
 			if err := launchChrome(stop, url); err != nil && stop.Err() == nil {
 				log.Printf("Could not open Google Chrome automatically. Leave this launcher running and paste %s into Chrome.", url)
