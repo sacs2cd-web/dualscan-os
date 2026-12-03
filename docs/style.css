@@ -72,3 +72,72 @@
 .usb-caption-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .usb-amazon-label{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto;padding:4px 8px;border:1px solid #ecd4a8;border-radius:5px;background:#fff5e5;color:#704700;font-size:11px;font-weight:650;line-height:1.4}
 .usb-amazon-label>img{flex:none;width:64px;height:auto;margin:0}
+
+.oem-stack {
+  margin-top: 44px;
+  border-block: 1px solid #d9e5e8;
+  background: #eaf3f5;
+  color: #19292d;
+}
+.oem-stack-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
+  align-items: center;
+  gap: clamp(32px, 5.1vw, 76px);
+}
+.oem-stack .eyebrow { color: #2c625c; }
+.oem-stack h2 { font-size: clamp(42px, 5.6vw, 78px); max-width: 11ch; }
+.oem-stack .lead { margin-top: 24px; }
+.oem-stack-copy > p:last-of-type {
+  max-width: 430px;
+  margin-top: 14px;
+  color: #475d63;
+}
+.oem-stack .actions { gap: 16px 24px; }
+.oem-stack .button.primary { background: #1b4845; }
+.oem-stack .button.primary:hover { background: #27635d; }
+.oem-stack .text-link { color: #215b56; }
+.oem-stack .text-link:hover { text-decoration: underline; }
+.oem-stack-visual button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #343b3f;
+  border-radius: 11px;
+  background: #101010;
+  box-shadow: 0 18px 35px #112c3626;
+  cursor: zoom-in;
+}
+.oem-stack-visual figcaption { margin-top: 14px; color: #475d63; font-size: 12px; }
+.oem-stack-setup { margin-top: 46px; padding-top: 27px; border-top: 1px solid #ccdce0; }
+.oem-stack-setup > p { max-width: 740px; margin-top: 10px; color: #475d63; font-size: 14px; }
+.oem-stack-platforms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+}
+.oem-stack-platforms li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 16px;
+  border: 1px solid #d4e2e6;
+  border-radius: 7px;
+  background: #f5fafb;
+}
+.oem-stack-platforms span { color: #475d63; font-size: 12px; }
+.oem-stack-platforms code { color: #24393e; overflow-wrap: anywhere; }
+
+@media (max-width: 800px) {
+  .oem-stack { margin-top: 30px; }
+  .oem-stack-layout { grid-template-columns: 1fr; }
+  .oem-stack-visual { max-width: 640px; }
+  .oem-stack-setup { margin-top: 32px; }
+}
+@media (max-width: 600px) {
+  .oem-stack-platforms { grid-template-columns: 1fr; gap: 8px; }
+}
