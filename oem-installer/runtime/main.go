@@ -19,7 +19,7 @@ import (
 func main() {
 	log.SetFlags(0)
 	port := flag.Int("port", 8765, "preferred localhost port (0 chooses an available port)")
-	noBrowser := flag.Bool("no-browser", false, "start without opening Chrome or Edge")
+	noBrowser := flag.Bool("no-browser", false, "start without opening Google Chrome")
 	flag.Parse()
 	if flag.NArg() != 0 || *port < 0 || *port > 65535 {
 		log.Fatal("Use --help for the supported launcher options.")
@@ -75,12 +75,12 @@ func run(port int, noBrowser bool) error {
 	go func() { done <- server.Serve(listener) }()
 
 	log.Printf("Dualscan™ OS USB-C Media Edition %s", media.catalog.Release)
-	log.Printf("Open %s in Google Chrome or Microsoft Edge.", url)
-	log.Print("Use Shut down and eject in the installer or press Ctrl+C to stop.")
+	log.Printf("Open %s in Google Chrome.", url)
+	log.Print("Choose Stop installer in Chrome or press Ctrl+C to stop.")
 	if !noBrowser {
 		go func() {
-			if err := launchBrowser(stop, url); err != nil && stop.Err() == nil {
-				log.Printf("Could not launch Chrome or Edge automatically. Open %s manually.", url)
+			if err := launchChrome(stop, url); err != nil && stop.Err() == nil {
+				log.Printf("Could not open Google Chrome automatically. Leave this launcher running and paste %s into Chrome.", url)
 			}
 		}()
 	}

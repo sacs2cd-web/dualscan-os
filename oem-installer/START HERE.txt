@@ -1,0 +1,23 @@
+Dualscan OS Android OEM Stack
+USB-C Media Edition | v1.0.0
+
+1. Use a computer with Google Chrome installed. Keep the full DUALSCAN_OS
+   folder together on the USB-C drive.
+
+2. Open the launcher for that computer from the drive.
+
+   macOS:   Double-click Launch Dualscan OS.command in Finder.
+   Windows: Double-click Launch Dualscan OS.cmd in File Explorer.
+   Linux:   Use the file manager's run action on Launch Dualscan OS.sh,
+            or open a terminal here and run sh './Launch Dualscan OS.sh'.
+
+   The launcher starts the portable installer and opens it in Chrome.
+
+3. Connect the Android phone to the same computer with a USB data cable.
+   Enable USB debugging on the unlocked phone. Click Connect Device in
+   Chrome, choose the phone and approve the USB debugging prompt on it.
+
+4. Choose the apps you want and confirm deployment. When done, choose
+   Stop installer and eject the installer drive.
+
+See README.md for USB setup, checksums and the Samsung restore workflow.

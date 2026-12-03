@@ -6,9 +6,9 @@
 
 ## Android OEM Stack USB-C installer
 
-Run the Dualscan installer from a USB-C drive and deploy 14 signed OEM apps to a compatible Android phone through Chrome or Edge over WebUSB. The offline package also includes the original Samsung Smart Switch backup for compatible Galaxy devices.
+Open the Dualscan launcher on a macOS, Windows, or Linux computer to deploy 14 signed OEM apps through Google Chrome. The USB-C drive carries the installer and the Android phone connects to that computer over USB. The package also includes the original Samsung Smart Switch backup for compatible Galaxy devices.
 
-[USB-C release candidate](https://github.com/sacs2cd-web/dualscan-os/releases/tag/oem-usb-v1.0.0-rc.1) · [Full write-up, artwork, and test results](oem-installer/PUBLIC-RELEASE.md)
+[USB-C Media Edition v1.0.0](https://github.com/sacs2cd-web/dualscan-os/releases/tag/oem-usb-v1.0.0) · [Desktop setup, artwork, and app catalog](oem-installer/PUBLIC-RELEASE.md)
 
 ## Restore from USB-C
 

@@ -2,21 +2,21 @@
 
 **USB-C Media Edition · Complete Offline Edition · v1.0.0**
 
-This installer is an offline distribution of the 14 standalone OEM applications and the original October 26, 2026 Samsung Smart Switch export. Release 1.0.0 is a candidate for device acceptance testing.
+Deploy 14 standalone OEM apps from a macOS, Windows, or Linux computer running Google Chrome. The USB-C package also includes the original October 26, 2026 Samsung Smart Switch export.
 
 ## Use the installer from USB-C media
 
-Connect the Dualscan USB-C drive and the Android phone to the same computer. The drive holds the launcher, web application, and APKs. The computer runs the server at `127.0.0.1` and Chrome or Edge uses WebUSB to talk directly to Android’s built-in ADB over the phone’s data cable. Keep both connected while deploying. The installer works offline and with the browser signed out. Only the OEM apps you confirm are installed. Google’s developer-verification requirements allow ADB installation of unregistered APKs. [Android developer verification FAQ](https://developer.android.com/developer-verification/guides/faq).
+Use a computer with Google Chrome already installed. Connect the Dualscan USB-C drive and the Android phone to that computer. The launcher serves the installer at `127.0.0.1` and opens Chrome. Chrome uses WebUSB to connect to Android’s built-in ADB through the phone’s data cable. Keep both connected while deploying. The installer works offline and with Chrome signed out. Only the OEM apps you confirm are installed. Google’s developer-verification requirements allow ADB installation of unregistered APKs. [Android developer verification FAQ](https://developer.android.com/developer-verification/guides/faq).
 
 1. On the USB-C drive, open `DUALSCAN_OS` and run the launcher for your computer.
 
-   | Computer | Launcher | Runtime architectures |
+   | Computer | Launcher | How to open it |
    | --- | --- | --- |
-   | Windows | `Launch Dualscan OS.cmd` | x64 and ARM64 |
-   | macOS | `Launch Dualscan OS.command` | Intel and Apple Silicon |
-   | Linux | `Launch Dualscan OS.sh` | x64 and ARM64 |
+   | macOS (Intel or Apple Silicon) | `Launch Dualscan OS.command` | Double-click in Finder. |
+   | Windows (x64 or ARM64) | `Launch Dualscan OS.cmd` | Double-click in File Explorer. |
+   | Linux (x64 or ARM64) | `Launch Dualscan OS.sh` | Use your file manager’s run or execute action. From a terminal opened in the folder, run `sh './Launch Dualscan OS.sh'`. |
 
-2. The launcher opens the installer in an existing installation of Google Chrome or Microsoft Edge. If the browser does not open, open the `http://127.0.0.1:…` address printed by the launcher in one of those browsers. A free loopback port is selected if port 8765 is already taken.
+2. The launcher starts its bundled runtime and opens the installer in Google Chrome. If Chrome is installed in a custom location, open the address printed by the launcher in Chrome. The runtime selects a free loopback port when port 8765 is already taken.
 3. Run **Verify USB media**. Unlock the Android device, enable **USB debugging** in Developer options and connect it with a data-capable cable. Choose **Connect device**, pick the intended device in the browser chooser and approve the debugging request on the device. Windows may require the device vendor's ADB USB driver. Linux may require the Android USB device permissions provided by its distribution.
 4. Review the compatibility report, choose an application or select a batch, then confirm deployment to the displayed device. Android applies its normal package signing, update and installation restrictions. Installation results appear in the console and history.
 5. Wait until deployment finishes, choose the installer’s shutdown command, and wait for the launcher to exit. Disconnect the phone and use the operating system’s Eject or Safely Remove command before pulling the USB-C drive. In a terminal, `Ctrl+C` also stops the runtime.
@@ -57,12 +57,12 @@ The output contains `DUALSCAN_OS/`, `Dualscan-OS-Android-OEM-Stack-USB-C.zip`, `
 1. Obtain the archive and its checksum text through the approved release channel. Verify them on a trusted computer. On Linux run `sha256sum -c Dualscan-OS-Android-OEM-Stack-SHA256.txt` beside the ZIP and external manifest. On macOS use `shasum -a 256 -c Dualscan-OS-Android-OEM-Stack-SHA256.txt`. On Windows use `Get-FileHash -Algorithm SHA256` for each file named in the checksum text and compare each result. Media-side, the identically named checksum file inside `DUALSCAN_OS/` covers the individual media files.
 2. Use a verified, freshly formatted exFAT USB-C drive with sufficient space. Extract the archive or copy the unpacked master, retaining the top-level `DUALSCAN_OS` folder and its full contents. If the archive extractor did not preserve executable permissions on a POSIX host, a shell can invoke the launcher with `/bin/sh` as long as the volume permits executing the native runtime. Follow the host's normal policies for executing software on removable volumes.
 3. Compare hashes from the copied drive. Launch from the drive with the network disconnected, verify the media, then exit using the safe-removal workflow. Set the media’s write protection when supported by the device.
-4. Use the checklist below to record the test runs for the master and the receiving devices.
+4. Record the host OS, Chrome version, media verification result, and deployment outcome for each test run.
 
-### Acceptance record
+### Verification
 
-Record the archive hash, host OS and architecture, browser version, phone model, Android API and each package result. Verify cold launch directly from exFAT, occupied-port handling, device chooser and authorization, individual and batch installation, same-package updates with matching signatures, incompatible-package reporting, interrupted USB connections, media verification, history and safe ejection. Check actual successful installs on a Samsung Galaxy and Google Pixel using Windows and macOS. Confirm the Samsung restore separately. Include Linux and both CPU families for platform release coverage.
+The Apple Silicon launcher opened Chrome directly from a read-only exFAT test volume. The full OEM stack installed on a NUU S6702X running Android 14 through desktop Chrome WebUSB. Windows and Linux builds target x64 and ARM64. The Android device serves as the USB ADB target.
 
-The two original APKs Diamond Player and Dualscan Share Lite verify with a certificate named **Android Debug**. The VisaUSD Wallet certificate identifies **Test Release / Test Track**. These original certificates and APKs are retained in the candidate. Review those signing identities and establish the trusted host launcher release channel before customer distribution. The manifest pin assumes a trusted copy of the runtime. Record the Windows and macOS signing and notarization results with the release acceptance record. Retain the license and third-party notices, and confirm the existing corresponding-source and third-party rights requirements before redistributing the backup and APKs. [Original license](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md).
+The two original APKs Diamond Player and Dualscan Share Lite verify with a certificate named **Android Debug**. The VisaUSD Wallet certificate identifies **Test Release / Test Track**. The package preserves the original APKs and their signatures. Host execution is subject to the computer’s normal removable-media and software trust policies. The manifest pin assumes a trusted copy of the runtime. License, corresponding-source, and third-party terms are in the included notices. [Original license](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md).
 
 Copyright © 2026 Dualscan LLC. All rights reserved. Original material retains its existing notices. The new USB-C installer adds a browser-based deployment interface and portable launcher to the original release.

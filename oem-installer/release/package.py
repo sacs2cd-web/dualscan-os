@@ -356,6 +356,7 @@ def assemble(source_commit, sdk, output):
         if name.endswith((".command", ".sh")):
             (media / name).chmod(0o755)
     shutil.copyfile(INSTALLER / "README.md", media / "README.md")
+    shutil.copyfile(INSTALLER / "START HERE.txt", media / "START HERE.txt")
     for name in ("LICENSE", "THIRD_PARTY_NOTICES.md", "CORE_OEM_COMPONENTS.md", "BACKUP_SHA256.json", "RESTORE.md"):
         (media / name).write_bytes(run("git", "show", f"{source_commit}:{name}"))
     env = os.environ | {"GOTOOLCHAIN": GO_VERSION, "GOFLAGS": "", "GOEXPERIMENT": "", "GOAMD64": "v1",

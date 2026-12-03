@@ -364,7 +364,7 @@ function Installer() {
               <summary>{device ? "Device details" : "USB setup help"}</summary>
               {device
                 ? <p>Device serial <code>{device.info.serial}</code></p>
-                : <p>Keep the Dualscan USB drive connected to this computer. Connect the phone to the same computer using a USB data cable. Unlock Android, enable USB debugging in Developer options, and approve the debugging prompt for this computer. Close other Android tools that already have the USB connection.</p>}
+                : <p>Use Chrome on the computer with the Dualscan USB-C drive attached. Connect the Android phone to that computer with a USB data cable. Unlock the phone, enable USB debugging in Developer options, and approve the debugging prompt on the phone. Stop any background ADB server that already holds the USB connection.</p>}
             </details>
           </section>
 

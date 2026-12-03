@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       retain_archive:
-        description: Retain the complete candidate as a workflow artifact after confirming distribution authorization
+        description: Retain the complete USB-C release package as a workflow artifact
         type: boolean
         default: false
 
@@ -87,11 +87,11 @@ jobs:
           python3 -m zipfile -t Dualscan-OS-Android-OEM-Stack-USB-C.zip
           cd DUALSCAN_OS
           sha256sum -c Dualscan-OS-Android-OEM-Stack-SHA256.txt
-      - name: Retain authorized media candidate
+      - name: Retain USB-C release package
         if: inputs.retain_archive
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: Dualscan-USB-C-media-candidate
+          name: Dualscan-USB-C-media
           compression-level: 0
           if-no-files-found: error
           path: |

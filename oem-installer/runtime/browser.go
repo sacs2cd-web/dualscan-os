@@ -10,53 +10,60 @@ import (
 	"time"
 )
 
-func launchBrowser(ctx context.Context, url string) error {
+func launchChrome(ctx context.Context, url string) error {
 	switch runtime.GOOS {
 	case "darwin":
-		for _, bundle := range []string{"com.google.Chrome", "com.microsoft.edgemac"} {
-			attempt, cancel := context.WithTimeout(ctx, 10*time.Second)
-			cmd := exec.CommandContext(attempt, "/usr/bin/open", "-b", bundle, url)
-			cmd.Dir = "/"
-			err := cmd.Run()
-			cancel()
-			if err == nil {
+		attempt, cancel := context.WithTimeout(ctx, 10*time.Second)
+		defer cancel()
+		cmd := exec.CommandContext(attempt, "/usr/bin/open", "-b", "com.google.Chrome", url)
+		cmd.Dir = "/"
+		return cmd.Run()
+	case "windows":
+		for _, variable := range []string{"ProgramW6432", "ProgramFiles", "ProgramFiles(x86)", "LocalAppData"} {
+			root := os.Getenv(variable)
+			if !filepath.IsAbs(root) {
+				continue
+			}
+			chrome := filepath.Join(root, "Google", "Chrome", "Application", "chrome.exe")
+			if startChrome(ctx, chrome, url) == nil {
 				return nil
 			}
 		}
-	case "windows":
-		for _, browser := range []string{
-			"Google/Chrome/Application/chrome.exe",
-			"Microsoft/Edge/Application/msedge.exe",
-		} {
-			for _, variable := range []string{"ProgramW6432", "ProgramFiles", "ProgramFiles(x86)", "LocalAppData"} {
-				root := os.Getenv(variable)
-				if !filepath.IsAbs(root) {
-					continue
-				}
-				if startBrowser(filepath.Join(root, filepath.FromSlash(browser)), url) == nil {
-					return nil
-				}
-			}
-			if executable, err := exec.LookPath(filepath.Base(browser)); err == nil && startBrowser(executable, url) == nil {
-				return nil
-			}
+		if chrome, err := exec.LookPath("chrome.exe"); err == nil {
+			return startChrome(ctx, chrome, url)
 		}
 	case "linux":
-		for _, name := range []string{"google-chrome", "google-chrome-stable", "microsoft-edge", "microsoft-edge-stable"} {
-			if executable, err := exec.LookPath(name); err == nil && startBrowser(executable, url) == nil {
+		for _, name := range []string{"google-chrome", "google-chrome-stable", "/opt/google/chrome/google-chrome"} {
+			if chrome, err := exec.LookPath(name); err == nil && startChrome(ctx, chrome, url) == nil {
 				return nil
 			}
 		}
 	}
-	return errors.New("Chrome or Edge could not be started")
+	return errors.New("Google Chrome could not be started")
 }
 
-func startBrowser(executable, url string) error {
+func startChrome(ctx context.Context, executable, url string) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+
+	// Launch Chrome with its normal profile and permissions, independently
+	// of the USB runtime. A short wait catches immediate launch failures.
 	cmd := exec.Command(executable, url)
 	cmd.Dir = filepath.Dir(executable)
 	if err := cmd.Start(); err != nil {
 		return err
 	}
-	go cmd.Wait()
-	return nil
+	exited := make(chan error, 1)
+	go func() { exited <- cmd.Wait() }()
+	started := time.NewTimer(500 * time.Millisecond)
+	defer started.Stop()
+	select {
+	case err := <-exited:
+		return err
+	case <-started.C:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

@@ -35,7 +35,7 @@ const unsignedInteger = /^\d+$/;
 
 export function checkBrowser(): string | undefined {
   if (!globalThis.isSecureContext || globalThis.location.hostname !== "127.0.0.1" || !AdbDaemonWebUsbDeviceManager.BROWSER) {
-    return "Open the local installer in Chrome or Microsoft Edge with WebUSB enabled.";
+    return "Open the local installer in Google Chrome on this computer with WebUSB enabled.";
   }
 }
 
