@@ -131,6 +131,12 @@
 }
 .oem-stack-platforms span { color: #475d63; font-size: 12px; }
 .oem-stack-platforms code { color: #24393e; overflow-wrap: anywhere; }
+.oem-mac-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 5px; }
+.oem-mac-links .button { min-height: 40px; gap: 12px; padding: 8px 12px; font-size: 12px; }
+.oem-mac-links .button span { color: inherit; }
+.oem-mac-links > a:last-child { font-size: 12px; }
+.oem-mac-guide { max-width: 800px; color: #475d63; font-size: 14px; }
+.oem-mac-guide p + p { margin-top: 8px; }
 .oem-adb {
   margin-top: 26px;
   padding: clamp(16px, 2.6vw, 30px);

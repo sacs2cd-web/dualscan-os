@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://dualscan.cloud/">
   <meta property="og:url" content="https://dualscan.cloud/">
   <meta property="og:image" content="https://dualscan.cloud/assets/dualscan-usb-c.png?v=e9586e766d90">
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=oem-stack-adb">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=oem-stack-macos">
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -55,10 +55,20 @@
       <h3>Launch from your USB-C drive</h3>
       <p>Extract the ZIP, copy <code>DUALSCAN_OS</code> to an exFAT USB-C drive, then open the launcher for your computer from that folder. <a class="oem-adb-link" href="#android-adb">Android USB setup <span aria-hidden="true">↓</span></a></p>
       <ul class="oem-stack-platforms">
-        <li><strong>macOS</strong><span>Double-click <code>Launch Dualscan OS.command</code></span></li>
+        <li id="macos-launcher">
+          <strong>macOS 13 or later</strong><span>Intel and Apple Silicon</span>
+          <div class="oem-mac-links">
+            <a class="button primary" href="https://github.com/sacs2cd-web/dualscan-os/releases/download/oem-usb-v1.0.0/Dualscan-OS-macOS-Launcher.zip">Download Finder app <span aria-hidden="true">↓</span></a>
+            <a class="oem-adb-link" href="https://github.com/sacs2cd-web/dualscan-os/releases/download/oem-usb-v1.0.0/Dualscan-OS-macOS-Launcher-SHA256.txt">SHA-256 checksum</a>
+          </div>
+        </li>
         <li><strong>Windows</strong><span>Double-click <code>Launch Dualscan OS.cmd</code></span></li>
         <li><strong>Linux</strong><span>Use the file manager’s run action on <code>Launch Dualscan OS.sh</code></span></li>
       </ul>
+      <div class="oem-mac-guide">
+        <p><strong>Mac setup.</strong> Verify the launcher ZIP against its published SHA-256 checksum. Unzip it, place <code>Launch Dualscan OS.app</code> inside <code>DUALSCAN_OS</code> on your USB drive, and open the app in Finder. Choose the <code>DUALSCAN_OS</code> folder if prompted.</p>
+        <p>This build uses ad hoc signing and awaits Apple notarization. After verifying the checksum, follow <a class="oem-adb-link" href="https://support.apple.com/en-us/102445">Apple’s first-launch instructions</a> if macOS asks you to approve the app.</p>
+      </div>
       <section id="android-adb" class="oem-adb" aria-labelledby="androidAdbTitle" tabindex="-1">
         <h3 id="androidAdbTitle">Connect Android over USB ADB</h3>
         <ol class="oem-adb-steps">
