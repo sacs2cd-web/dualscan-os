@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>USPS Postal Cash Privacy Policy | Dualscan</title>
-<meta name="description" content="ETLA LLC’s privacy policy for USPS Postal Cash on Android.">
+<title>Postal Cash™ Privacy Policy | Dualscan</title>
+<meta name="description" content="ETLA LLC’s privacy policy for Postal Cash™ on Android.">
 <link rel="canonical" href="https://dualscan.cloud/policy/android/com.dualscan.usps.postalcash.html">
 <style>
 * { box-sizing: border-box; }
@@ -26,17 +26,46 @@ code, a { overflow-wrap: anywhere; }
 <body>
 <header><div class="wrap"><a href="/">Dualscan</a></div></header>
 <main class="wrap">
-<h1>USPS Postal Cash Privacy Policy</h1>
+<h1>Postal Cash™ Privacy Policy</h1>
 <p class="meta">Effective <time datetime="2026-12-06">December 6, 2026</time></p>
-<p>ETLA LLC publishes USPS Postal Cash for Android (<code>com.dualscan.usps.postalcash</code>). This policy describes how the app handles information and how to contact us about privacy.</p>
-<section><h2>Wallet and device data</h2><p>The app can create or restore a Polygon wallet during local onboarding. It stores the encrypted wallet, PIN protection, a public wallet address, preferences, transaction history and pending-transfer records. When you select a Zelle registration QR image, the app processes the image and its encoded mobile number or email address on the device. Selecting a background image stores a copy in the app’s private storage.</p></section>
-<section><h2>Recovery and optional passkeys</h2><p>The app can open your device’s email composer with a private recovery image and a registration acknowledgement code. Sending is your choice. If you send that message, your email provider and the recipient receive the content and recovery attachment. Treat that image and its associated recovery code as private. The app uses a supported Android credential provider and the dualscan.cloud relying-party domain for optional passkeys. The provider retains its own credential separately. Wallet recovery data is protected by the local PIN and Android Keystore; a supported passkey may unlock a separate local wrapper.</p></section>
-<section><h2>Network services and public transactions</h2><p>The default Polygon RPC endpoint is supplied by Publicnode. An alternate provider can be selected in the app. Polygon RPC providers receive public wallet addresses, balance and transaction queries and signed transactions. The Frankfurter reference rate service receives currency requests and ordinary connection data. Polygon transactions can publicly reveal the source, destination, asset, amount and network fee.</p></section>
-<section><h2>Storage and deletion</h2><p>Logging out removes the local wallet, PIN and local passkey wrapper and clears cached wallet data. Some display settings and background images can remain. You can clear app storage to remove remaining app-local data. Use your Android credential provider’s controls to remove a stored passkey. Public blockchain records can remain available after you clear application data or uninstall. A receiving party may keep information already sent to it. Providers have their own retention periods.</p></section>
-<section><h2>Support and retention</h2><p>ETLA LLC uses your email address and the information you choose to send to respond to your request. Your email provider processes the message. Please keep wallet PINs, private keys, recovery phrases, recovery codes and private card keys out of support messages.</p>
-<p>ETLA LLC retains support correspondence as needed to resolve requests and maintain support records. You can request deletion by writing to <a href="mailto:sa.cs2cd@gmail.com">sa.cs2cd@gmail.com</a>. Information needed to meet legal obligations or resolve disputes may be retained.</p></section>
-<section><h2>Visiting this policy page</h2><p>When you open this page, your browser connects to GitHub Pages. GitHub processes ordinary connection information used to deliver the site. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s Privacy Statement</a>.</p></section>
-<section><h2>Contact and changes</h2><p>For privacy questions, support, or deletion requests, contact ETLA LLC at <a href="mailto:sa.cs2cd@gmail.com">sa.cs2cd@gmail.com</a>. Updates to this policy will be posted at this address with a revised effective date.</p></section>
+<p>ETLA LLC publishes Postal Cash™ for Android (<code>com.dualscan.usps.postalcash</code>). Postal Cash is a non-custodial wallet on the Polygon network. This policy explains what the app handles on your device and what information goes to service providers or becomes public.</p>
+<section>
+<h2>Wallet and device data</h2>
+<p>The app creates or restores a wallet on your device. It uses the Android Keystore and your local PIN to protect the encrypted vault. It stores your public wallet address, preferences, cached transaction history, and pending-transfer records locally. If you select a background image, the app saves a copy in its private storage with the image metadata removed.</p>
+<p>With your permission, the camera can read compatible payment and recovery codes. You can also select an image through Android’s document picker. For Zelle QR setup and compatible recovery, the app reads the QR image and matches its encoded contact information on your device. The app creates the private key using random data generated on your device. The app uses the Zelle QR for local setup and contact confirmation. Wallet payments use Polygon.</p>
+</section>
+<section>
+<h2>Recovery, backup email, and passkeys</h2>
+<p>You can import a compatible wallet with recovery words or a supported private recovery code. During new QR-based setup, Postal Cash creates a private recovery image and can open your chosen Android email app with the address you enter, the image, and a six-digit backup acknowledgement code. Your email app may retain or synchronize a draft. When you send it, your provider and the recipients receive the message and attachment. The acknowledgement records the backup step in the app. Your email app handles delivery and mailbox access.</p>
+<p>The private recovery image and Retail Code can restore your wallet. Keep them out of shared messages, public screenshots, and support requests. A saved copy can still restore your wallet after the code is hidden.</p>
+<p>Optional passkeys use your Android credential provider and the <code>dualscan.cloud</code> relying-party domain. The provider handles the credential under its own policies. A supported passkey can unlock a local encrypted wrapper for your wallet PIN.</p>
+</section>
+<section>
+<h2>Polygon RPC and public transactions</h2>
+<p>The app uses an HTTPS Polygon RPC endpoint to obtain balances and transaction history, estimate network fees, and submit signed transfers. PublicNode provides the default endpoint. You can select a different provider. The selected provider receives queries containing public addresses or transaction information, signed transactions you submit, and ordinary connection information such as your IP address. The wallet’s private keys and recovery material stay out of RPC requests.</p>
+<p>Polygon is a public network. Transactions may publicly reveal the sending and receiving addresses, asset, amount, and fee. If you open a transaction in a block explorer, your browser connects to that explorer. Version 1.0.4 uses Polygon RPC for wallet traffic. Earlier versions also used Frankfurter for reference exchange rates.</p>
+</section>
+<section>
+<h2>Scanning diagnostics</h2>
+<p>Google ML Kit processes camera frames, barcodes, QR codes, and selected images on your device. The scanning SDK keeps scanned content and decoded results on the device. Google may receive SDK usage and diagnostic information, such as app and device information, per-installation identifiers, performance metrics, and error events. Google uses this information to operate and improve ML Kit. See <a href="https://developers.google.com/ml-kit/terms">ML Kit Terms and Privacy</a> and <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit Android data disclosure</a>.</p>
+</section>
+<section>
+<h2>Storage and deletion</h2>
+<p>Log out in the app to remove the wallet vault, local PIN protection, local passkey wrapper, and cached wallet data from this device. Some display settings and background images may remain. To remove all app-local data and temporary recovery files, clear the app’s storage in Android settings. Use your Android credential provider’s controls to remove its copy of a passkey. Backups saved or sent through your email app remain subject to your provider’s settings and retention. Public blockchain records can remain available after you clear app data or uninstall.</p>
+</section>
+<section>
+<h2>Support and retention</h2>
+<p>ETLA LLC uses your email address and the information you choose to send to respond to your request. Your email provider processes the message. Please keep wallet PINs, private keys, recovery phrases, and private recovery codes out of support messages.</p>
+<p>ETLA LLC retains support correspondence as needed to resolve requests and maintain support records. You can request deletion by writing to <a href="mailto:sa.cs2cd@gmail.com">sa.cs2cd@gmail.com</a>. Information needed to meet legal obligations or resolve disputes may be retained.</p>
+</section>
+<section>
+<h2>Visiting this policy page</h2>
+<p>When you open this page, your browser connects to GitHub Pages. GitHub processes ordinary connection information used to deliver the site. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s Privacy Statement</a>.</p>
+</section>
+<section>
+<h2>Contact and changes</h2>
+<p>For privacy questions, support, or deletion requests, contact ETLA LLC at <a href="mailto:sa.cs2cd@gmail.com">sa.cs2cd@gmail.com</a>. Updates to this policy will be posted at this address with a revised effective date.</p>
+</section>
 </main>
 <footer><div class="wrap">ETLA LLC</div></footer>
 </body>
