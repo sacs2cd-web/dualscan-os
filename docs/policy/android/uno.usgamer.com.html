@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNO™ Competitive NFC Wallet Privacy Policy | Dualscan</title>
+<meta name="description" content="ETLA LLC’s privacy policy for UNO™ Competitive NFC Wallet on Android.">
+<link rel="canonical" href="https://dualscan.cloud/policy/android/uno.usgamer.com.html">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #19262e; background: #f5f8fa; font: 17px/1.75 system-ui, sans-serif; }
+.wrap { width: min(100% - 48px, 46rem); margin-inline: auto; }
+header, footer { border-block: 1px solid #d9e4eb; padding-block: 18px; font-size: .875rem; }
+header a { text-decoration: none; font-weight: 650; }
+main { padding-block: 46px 40px; }
+h1, h2 { color: #142b39; line-height: 1.18; letter-spacing: -.025em; }
+h1 { font-size: clamp(2.15rem, 6vw, 3.5rem); margin: 0 0 14px; }
+h2 { font-size: 1.45rem; margin-block: 30px 10px; }
+p { margin: 0 0 14px; }
+a { color: #075b7e; text-underline-offset: .15em; }
+a:focus-visible { outline: 3px solid #0978a0; outline-offset: 4px; }
+code, a { overflow-wrap: anywhere; }
+.meta, footer { color: #4f6470; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/">Dualscan</a></div></header>
+<main class="wrap">
+<h1>UNO™ Competitive NFC Wallet Privacy Policy</h1>
+<p class="meta">Effective <time datetime="2026-12-08">December 8, 2026</time></p>
+<p>ETLA LLC publishes UNO™ Competitive NFC Wallet for Android (<code>uno.usgamer.com</code>) under the U.S. Gamer name. This policy explains how the app handles information for game credits, self-custody wallets, and other optional features.</p>
+<section>
+<h2>UNO Credits and NFC</h2>
+<p>UNO Credits are game credits with no real-world monetary value. Your game-credit balance, settings, and transfer history are stored on your device. When you tap two compatible devices, the app exchanges the credit amount, transfer session details, and a device identifier over NFC to match and confirm the transfer. The other device can receive and retain those details. Supported NFC cards can store game-credit records when you choose to use them. The app processes game credits on the devices and cards involved in the transfer. The Bitcoin and Ethereum wallets operate separately.</p>
+</section>
+<section>
+<h2>Bitcoin and Ethereum wallets</h2>
+<p>The app stores wallet recovery material in encrypted local storage protected by Android Keystore. Android handles strong biometric authentication which the app uses to open those wallet screens and approve signing. The app receives Android’s authentication result. Biometric templates stay under the device’s control.</p>
+<p>The app can read a compatible recovery QR that you choose to scan. A recovery phrase or private recovery QR can restore your wallet. Keep it private and leave it out of support messages.</p>
+<p>The app uses network providers to look up wallet balances, transaction history, network fees and exchange-rate references, and to submit signed transactions. Bitcoin network calls and USD reference prices use Alchemy. Ethereum requests go through a U.S. Gamer endpoint on Amazon API Gateway to AWS Managed Blockchain. These services can receive your public wallet addresses, transaction queries or signed transaction data, and ordinary connection information such as your IP address. Blockchain records can publicly show addresses, amounts, fees, and transaction details.</p>
+</section>
+<section>
+<h2>WalletConnect and QR scanning</h2>
+<p>When configured, the app uses Reown WalletKit to connect to the WalletConnect network. The relay can receive app and connection metadata, session information, and information about the service’s use. If you connect to a third-party app, that app receives the wallet addresses you approve and the responses to the requests you authorize. Review requests and the other app’s privacy policy before connecting. See the <a href="https://reown.com/privacy-policy">Reown Privacy Policy</a>.</p>
+<p>Google Play services supplies the QR scanner. Barcode image processing takes place on the device. Google’s scanning services can receive app and device information, installation identifiers, and usage and performance diagnostics. See <a href="https://developers.google.com/ml-kit/terms">Google ML Kit Terms and Privacy</a> and <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google’s Android data disclosure</a>.</p>
+</section>
+<section>
+<h2>Local media</h2>
+<p>If you open a supported encrypted Diamond Player collection, the app reads the file and plays it on your device. The source file remains under the control of the location or document provider you chose.</p>
+</section>
+<section>
+<h2>Storage and deletion</h2>
+<p>You can reset your local UNO Credits balance using the app’s Tournament Bank control. Clearing this app’s storage in Android settings removes locally stored wallet material, settings and history. Keep a private recovery backup before erasing a wallet you want to restore. Someone who received an NFC transfer or holds a card may retain their record. Confirmed blockchain activity remains on the public networks. Network providers and connected apps handle their records under their own policies.</p>
+</section>
+<section>
+<h2>Support and retention</h2>
+<p>ETLA LLC uses your email address and the information you choose to send to respond to support requests. Your email provider processes the message. We retain support correspondence as needed to resolve requests and maintain support records. Information needed to meet legal obligations or resolve disputes may be retained.</p>
+<p>For privacy questions, support, or deletion requests, contact ETLA LLC at <a href="mailto:sa.cs2cd@gmail.com">sa.cs2cd@gmail.com</a>. Updates to this policy will appear at this address with a revised effective date.</p>
+</section>
+<section>
+<h2>Visiting this policy page</h2>
+<p>This page is hosted by GitHub Pages. GitHub receives ordinary connection information when it delivers the site. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s Privacy Statement</a>.</p>
+</section>
+</main>
+<footer><div class="wrap">ETLA LLC</div></footer>
+</body>
+</html>
