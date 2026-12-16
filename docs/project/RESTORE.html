@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dualscan OS — USB-C restore guide · Dualscan OS</title>
+<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="reference.css">
+</head><body>
+<nav aria-label="Project documentation"><a href="../"><img src="../assets/mark.svg" width="24" height="24" alt=""> Dualscan™ OS</a><a href="README.html">Overview</a><a href="RESTORE.html">Restore guide</a><a href="CORE_OEM_COMPONENTS.html">OEM components</a><a href="LICENSE.html">License</a><a href="THIRD_PARTY_NOTICES.html">Notices</a></nav>
+<main>
+<h1>Dualscan OS — USB-C restore guide</h1>
+<h2>Prepare the USB-C drive</h2>
+<ol>
+<li>Locate the restore package for your subscription.</li>
+<li>Extract the complete package on your computer.</li>
+<li>Open the extracted <code>dualscan-os-main</code> wrapper folder and run <code>python3 verify-backup.py</code> before copying the restore material.</li>
+<li>Copy <strong>only its intact <code>SmartSwitchBackup2</code> restore folder</strong> out of that wrapper to the root of a USB-C drive. Preserve every nested file and directory unchanged. Do not insert companion APKs, art or the video into the supplied backup.</li>
+<li>The final path must be <code>USB-C drive/SmartSwitchBackup2/…</code>, not <code>USB-C drive/dualscan-os-main/SmartSwitchBackup2/…</code>.</li>
+</ol>
+<p>The supplied demonstration video is in the repository root. You can also play it on the <a href="https://dualscan.cloud/#restore">project page</a>.</p>
+<h2>Current SSS image and earlier-image APK updates</h2>
+<p>The current <code>SmartSwitchBackup2</code> is the owner's October 24 Galaxy export with the Bishiki DRAW update. It replaces the previous restore folder; the backup timestamp is <code>1792858096703</code>. Readable metadata identifies Bishiki DRAW and VisaUSD packages. Encrypted restored APK versions have not been independently decoded or verified by a receiving-device restore.</p>
+<p><strong>Already restored an earlier SSS image?</strong> Install <strong>VisaUSD 1.0.17 — build 19</strong> from the separate OEM folder and choose <strong>Update</strong>. Install it over the existing VisaUSD app; <strong>do not uninstall it or clear its data</strong>. This preserves the wallet, PIN and settings and includes caller-verified Gaming Credits approval, recoverable signed match receipts, and full From/To addresses in Gaming Credits activity.</p>
+<p>For Bishiki DRAW, install <strong>Bishiki Draw! 0.4.10 — build 15</strong> on each player phone. Competitive Play requires the Gaming Credits-enabled VisaUSD app on the same device. Classic Mode remains wallet-free. These standalone versions are independently inventoried and do not establish the versions restored from encrypted backup files.</p>
+<h2>Release contents</h2>
+<table>
+<thead>
+<tr>
+<th>Material</th>
+<th style="text-align:right">Files</th>
+<th style="text-align:right">Exact bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SmartSwitchBackup2/</code></td>
+<td style="text-align:right">256</td>
+<td style="text-align:right">1,342,923,820</td>
+</tr>
+<tr>
+<td><code>USTFD USPS CRADA APPS Oct 2026/</code></td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">372,447,514</td>
+</tr>
+<tr>
+<td><code>Dualscan Art Collection/</code></td>
+<td style="text-align:right">191</td>
+<td style="text-align:right">560,264,205</td>
+</tr>
+<tr>
+<td>Original restoration demo video</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">19,365,643</td>
+</tr>
+<tr>
+<td><strong>Complete release</strong></td>
+<td style="text-align:right"><strong>463</strong></td>
+<td style="text-align:right"><strong>2,295,001,182</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The Smart Switch backup timestamp is <code>1792858096703</code>. This October 24 refresh replaces the previous export and is preserved exactly as supplied. The separate OEM folder contains 13 APK installers plus PoS release metadata and checksum; the <code>Source Backup</code> folder is excluded. Companion installers are separate from the encrypted Smart Switch restore payload. Do not infer the versions inside that payload from their filenames.</p>
+<p><strong>Diamond Player remains available:</strong> install Diamond Player 1.4.3 from the separate OEM folder. Its standalone version does not establish a version inside the encrypted backup.</p>
+<p><strong>Share Lite installer:</strong> Dualscan Share Lite 1.1.1 is available from the separate OEM app folder. Companion artwork can be copied to an accessible device image folder after restoration; it does not need to be inserted into <code>SmartSwitchBackup2</code>.</p>
+<h2>Restore on a compatible Galaxy</h2>
+<p>Connect the drive, then open <strong>Settings → Accounts and backup → Smart Switch</strong>. Select the external-storage/SD-card control. Under <strong>Restore from</strong>, choose <strong>USB storage</strong>, select the backup, choose the available categories and tap <strong>Restore</strong>. Leave the drive attached until Smart Switch completes the operation.</p>
+<p>Samsung’s menu labels and restored categories vary by model and software version. Smart Switch is a Samsung Galaxy receiving-device workflow. The backup does not install a new Android kernel or firmware. Set up receiving-device accounts and biometrics normally after restoration.</p>
+<p>For Diamond USB bit-perfect operation, use Android 14/API 34+ with a USB DAC and audio HAL that support the requested exact format and <code>BIT_PERFECT</code> mixer behavior. The player’s active route indicator describes its current output contract; it is not a blanket guarantee for every Android 14 device.</p>
+<h2>Verify the extracted repository</h2>
+<p>Before copying the restore folder, run this from the extracted repository:</p>
+<pre><code class="language-sh">python3 verify-backup.py
+</code></pre>
+<p>Or specify a different extracted repository root:</p>
+<pre><code class="language-sh">python3 verify-backup.py --root &quot;/path/to/dualscan-os-main&quot;
+</code></pre>
+<p>The verifier selects <code>RELEASE_SHA256.json</code> when present. It checks the exact inventories of all three supplied folders, each listed file including the restoration video, file counts, byte totals and SHA-256 hashes. Missing, unexpected or altered payloads fail verification. The backup-only <code>BACKUP_SHA256.json</code> remains available, and older extractions without the full-release manifest use that legacy restore-folder and video verification mode.</p>
+<p>Large original files are stored through Git LFS. Repository-generated ZIP downloads must include LFS objects, not LFS pointer text. Git checkouts require <code>git lfs pull</code>. A pointer is reported by filename with the instruction to download an archive containing LFS objects or fetch them in the clone. Complete this integrity check before attempting restoration.</p>
+<p>Integrity verification confirms the distributed bytes; a successful restore on the receiving Galaxy remains a separate device test.</p>
+<h2>Encryption for derivative distributions</h2>
+<p>Set Smart Switch’s external-storage backup encryption <strong>before exporting</strong> your derivative:</p>
+<ul>
+<li><strong>Public distribution:</strong> disable Samsung Account encryption and select <strong>No encryption</strong>.</li>
+<li><strong>Private distribution:</strong> select <strong>Password</strong>; deliver the password separately to intended recipients.</li>
+<li><strong>Samsung Account encryption:</strong> reserve it for private derivatives intended for restoration with that Samsung Account.</li>
+</ul>
+<p>Do not try to change an existing encrypted backup by renaming or deleting its encrypted files. Re-export with the intended option. Keep the <a href="CORE_OEM_COMPONENTS.html">core apps and tray positions</a> and required license notices in any derivative.</p>
+<h2>Official references</h2>
+<ul>
+<li><a href="https://www.samsung.com/sg/support/apps-services/how-to-use-the-smart-switch-app-to-transfer-data-between-galaxy-devices/">Samsung Smart Switch external-storage restore</a>.</li>
+<li><a href="https://source.android.com/docs/core/audio/preferred-mixer-attr">Android preferred mixer attributes for USB audio</a>.</li>
+<li><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-git-lfs-objects-in-archives-of-your-repository">GitHub: include Git LFS objects in repository archives</a>.</li>
+</ul>
+</main></body></html>

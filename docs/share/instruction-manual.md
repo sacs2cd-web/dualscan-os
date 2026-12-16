@@ -4,7 +4,7 @@
 
 Use Dualscan™ Share on a desktop computer to copy a pinned public GitHub repository to USB, inspect a Samsung Smart Switch package, save a USB dataset to your own Git account or AWS S3 bucket, and create or restore a protected `.dualscan` project file. The macOS app, Windows app and Chrome extension share the same workspace and button names.
 
-[Get Share Suite](https://dualscan.cloud/share/#downloads) · [Online manual](https://dualscan.cloud/share/manual.html) · [Privacy](https://dualscan.cloud/share/privacy.html)
+[Share Suite](https://dualscan.cloud/share/) · [Online manual](https://dualscan.cloud/share/manual.html) · [Privacy](https://dualscan.cloud/share/privacy.html)
 
 ## Contents
 
@@ -34,7 +34,7 @@ A `.dualscan` file is a protected project manifest: it records where the remote 
 You can create this file before copying anything to USB.
 
 1. Open **Transfer a repository**. Select **Make Original Dualscan OS USB-C** to show the repository form.
-2. Keep the default `https://github.com/sacs2cd-web/dualscan-os`, or enter your public GitHub repository root. For a saved snapshot, enter its branch or full commit in **Branch, tag, or commit**.
+2. Enter the root URL of your public GitHub repository. For a saved snapshot, enter its branch or full commit in **Branch, tag, or commit**.
 3. Click **Pin & analyze** and wait for a successful source pin.
 4. Open the last tab, **.dualscan · Git / AWS S3**.
 5. Under **Project files and official original image**, optionally enter a **Project passphrase**. If used, it must contain 12–1024 characters. Keep it separately so the recipient can open the project.
@@ -61,7 +61,7 @@ The current portable project restore sources are public GitHub and supported AWS
 
 ## 2 Install or update Share
 
-Download the package for your computer from the [Share downloads page](https://dualscan.cloud/share/#downloads) or the [official GitHub release](https://github.com/sacs2cd-web/dualscan-os-share-suite/releases/tag/v1.3.2).
+Share Suite is available to subscribers only. Match your package to your platform before installation.
 
 | Computer or environment | Package |
 | --- | --- |
@@ -74,7 +74,7 @@ The Mac packages declare macOS 13.0 as their minimum. Native desktop packages in
 
 ### Verify the download
 
-Download [SHA256SUMS.txt](https://github.com/sacs2cd-web/dualscan-os-share-suite/releases/download/v1.3.2/SHA256SUMS.txt) from the same release. Compare the complete SHA-256 for your exact filename.
+Use SHA256SUMS.txt for the same release. Compare the complete SHA-256 for your exact filename.
 
 On macOS, open Terminal and run:
 
@@ -116,7 +116,7 @@ Native Windows execution remains untested for this release. See [Microsoft’s S
 3. Choose **Load unpacked**, then select the extracted folder containing `manifest.json`.
 4. Click the Dualscan™ Share toolbar icon. It opens or focuses the full extension page where transfers run.
 
-Keep that page open during work. Do not select the ZIP itself in Load unpacked. This manual describes the downloadable manual-install package; use the version shown in Share’s upper-right header to identify what you are running. See [Chrome’s extension-loading instructions](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked).
+Keep that page open during work. Do not select the ZIP itself in Load unpacked. This manual covers the subscriber package for manual installation. Use the version shown in Share’s upper-right header to identify what you are running. See [Chrome’s extension-loading instructions](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked).
 
 ### Update an existing installation
 
@@ -145,7 +145,7 @@ The upper-right USB illustration uses a verified source `assets/dualscan-usb-c.p
 
 1. Connect the intended USB drive. Use your operating system to confirm its identity, available capacity and that it is writable.
 2. Open **Transfer a repository → Make Original Dualscan OS USB-C**.
-3. Keep the official repository URL. Leave the ref blank for its current default branch, or enter a specific branch, tag or full commit. Click **Pin & analyze**.
+3. The official repository requires access. Confirm that your installation can read it before starting. Leave the ref blank for its current default branch, or enter a specific branch, tag or full commit. Click **Pin & analyze**.
 4. Review the pinned identity, tracked-file count, transfer size, integrity manifest and any LFS objects. A commit pin fixes the source version for this operation.
 5. In card 02, click **Select your USB-C drive** and select the drive’s intended **root folder** in the system picker.
 6. Click **Check destination**. This reads paths and hashes existing files without writing. Wait for **Destination check passed**.
@@ -239,7 +239,7 @@ These markers establish the checked structure. They do not establish that every 
 
 For Diamond Player, the package ID is `com.dualscan.mp`. Its encrypted payload is found independently at `SmartSwitchBackup2/<device>/<snapshot>/APKFILE/com.dualscan.mp.enc`. A loose installer’s detected build never establishes that payload’s internal version.
 
-Current release expectations come from the pinned [OEM APK release manifest](https://github.com/sacs2cd-web/dualscan-os/blob/main/manifests/oem-apk-release.json), rather than a permanently hardcoded installer filename. Use loose `.apk` files for a separate Android installation workflow. Share neither installs them nor decrypts `.enc` files.
+Share checks builds against the pinned OEM APK release manifest. Use loose `.apk` files for a separate Android installation workflow. Share neither installs them nor decrypts `.enc` files.
 
 If coverage says **PARTIAL SCAN · READ ONLY**, inspect warnings and select a narrower containing folder before rescanning.
 
@@ -247,7 +247,7 @@ If coverage says **PARTIAL SCAN · READ ONLY**, inspect warnings and select a na
 
 ## 7 Prepare a verified derivative
 
-Share’s verified Dualscan SSS derivative workflow requires **every original tracked file and app from its pinned official reference to remain present with its exact content identity**. A core-app-only list or unchecked local JSON file cannot authorize a derivative. Read the [Dualscan OS license](https://github.com/sacs2cd-web/dualscan-os/blob/main/LICENSE) alongside these software requirements.
+Share’s verified Dualscan SSS derivative workflow requires **every original tracked file and app from its pinned official reference to remain present with its exact content identity**. A core-app-only list or unchecked local JSON file cannot authorize a derivative. Read the [Dualscan OS license](https://dualscan.cloud/#license) alongside these software requirements.
 
 Keep a pristine official package available when choosing an original-image baseline. Match its reference to the official commit from which that USB was created. For an older image, pin that official commit in the first tab before **Choose original image**, or import a previously exported complete baseline for that pin. Updates to the default branch can change the expected file set. Add your own Smart Switch snapshots in separate valid folders below `SmartSwitchBackup2`. Each addition requires its own `SmartSwitchBackupInf.bk` and `APKFILE/AppList.bk`.
 
@@ -416,4 +416,4 @@ Contact [sa.cs2cd@gmail.com](mailto:sa.cs2cd@gmail.com). Include the Share versi
 
 Do not send tokens, AWS secrets, passphrases, personal backup payloads or unreviewed screenshots containing credentials. Retain your `.dualscan` file, passphrase and evidence separately from the only copy of your backup.
 
-[Share product page and downloads](https://dualscan.cloud/share/) · [Public downloads repository](https://github.com/sacs2cd-web/dualscan-os-share-suite) · [Privacy](https://dualscan.cloud/share/privacy.html)
+[Share product page](https://dualscan.cloud/share/) · [Privacy](https://dualscan.cloud/share/privacy.html)
