@@ -23,14 +23,14 @@ Google Play, Google Play services and Google applications are separate from AOSP
 | Identified APK version | `1.5.17-dualscan.1` |
 | Upstream | [Briar](https://briarproject.org/), [official source](https://code.briarproject.org/briar/briar) |
 | Source base recorded locally | `ea7c35afd25b7ca33ae0d51f40fe99bd306c9e6c` |
-| Dualscan derivative source | sources/dualscan-chat |
+| Dualscan derivative source | [sources/dualscan-chat](https://github.com/sacs2cd-web/dualscan-os/tree/main/sources/dualscan-chat) |
 | Source license | GPL-3.0-or-later, as stated in the retained source license header |
 | Retained copyright header | Copyright © 2011–2014 Sublime Software Ltd; retain additional individual source-file notices |
 | Full retained license | [Briar license and GPL text](legal/briar-GPL-3.0-or-later.txt) |
 
 The Dualscan branding, application ID and derivative changes do not replace Briar's GPL. A distributor of this modified APK must provide the corresponding source for that exact binary, including modifications and required build scripts, by a GPL-compliant method; retain notices and the GPL; identify modified files and dates; and provide Installation Information where GPLv3 section 6 requires it. The upstream source URL alone is not the source for unprovided derivative changes. The GPL permits commercial redistribution and preserves recipients' modification and redistribution rights. The custom Dualscan preservation terms impose no additional restrictions on those independent GPL rights. See the retained license, particularly sections 4–6 and 10.
 
-The repository's Dualscan Chat source folder includes the derivative changes, new runtime resources, retained source licenses, build scripts, source-file SHA-256 manifest and `SOURCE-RESTORE.md` instructions. Original build notes link this snapshot to the installer identified in the component inventory; a fresh bit-for-bit source rebuild comparison has not been performed.
+The repository's [Dualscan Chat source folder](https://github.com/sacs2cd-web/dualscan-os/tree/main/sources/dualscan-chat) includes the derivative changes, new runtime resources, retained source licenses, build scripts, source-file SHA-256 manifest and `SOURCE-RESTORE.md` instructions. Original build notes link this snapshot to the installer identified in the component inventory; a fresh bit-for-bit source rebuild comparison has not been performed.
 
 Briar's own bundled third-party code keeps its notices and licenses. A future binary release must retain the dependency notices from its exact build rather than treating the top-level GPL as a license for every separately licensed dependency. No Briar endorsement or certification is implied by the derivative name.
 

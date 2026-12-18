@@ -4,7 +4,7 @@
   "assets": [
     {
       "file": "trust-wallet-logo-blue.svg",
-      "source": "Publisher brand archive (see brandPage)",
+      "source": "https://trustwallet.com/download/logos.zip",
       "brandPage": "https://trustwallet.com/press",
       "archiveMember": "Trust - Logos/Trust Wallet Logos/Trust Wallet Core Logo/SVG/Trust Wallet Core Logo_Blue.svg",
       "bytes": 2920,
@@ -12,7 +12,7 @@
     },
     {
       "file": "trust-wallet-logo-green.svg",
-      "source": "Publisher brand archive (see brandPage)",
+      "source": "https://trustwallet.com/download/logos.zip",
       "brandPage": "https://trustwallet.com/press",
       "archiveMember": "Trust - Logos/Trust Wallet Logos/Trust Wallet Core Logo/SVG/Trust Wallet Core Logo_Green.svg",
       "bytes": 2995,
@@ -20,7 +20,7 @@
     },
     {
       "file": "metamask-icon.svg",
-      "source": "Publisher brand archive (see brandPage)",
+      "source": "https://assets.ctfassets.net/clixtyxoaeas/7zr3ud0GYjqWBDAeS8tXJo/15bf821cf3b122dbdc9f83b509b065d5/MetaMask-Logo-Pack.zip",
       "brandPage": "https://metamask.io/en-GB/assets",
       "archiveMember": "MetaMask-Logo-Pack/MetaMask/MetaMask-icon-fox.svg",
       "bytes": 2693,
@@ -28,7 +28,7 @@
     },
     {
       "file": "metamask-logo-white.svg",
-      "source": "Publisher brand archive (see brandPage)",
+      "source": "https://assets.ctfassets.net/clixtyxoaeas/7zr3ud0GYjqWBDAeS8tXJo/15bf821cf3b122dbdc9f83b509b065d5/MetaMask-Logo-Pack.zip",
       "brandPage": "https://metamask.io/en-GB/assets",
       "archiveMember": "MetaMask-Logo-Pack/MetaMask/MetaMask-logo-white.svg",
       "bytes": 3148,
@@ -36,7 +36,7 @@
     },
     {
       "file": "base-logo-white.svg",
-      "source": "Publisher brand archive (see brandPage)",
+      "source": "https://brand.base.org/base-brand.zip",
       "brandPage": "https://brand.base.org",
       "archiveMember": "1_Base Brand Assets/Logotype/Base_lockup_white.svg",
       "bytes": 1918,
@@ -44,7 +44,7 @@
     },
     {
       "file": "base-square.svg",
-      "source": "Publisher brand archive (see brandPage)",
+      "source": "https://brand.base.org/base-brand.zip",
       "brandPage": "https://brand.base.org",
       "archiveMember": "1_Base Brand Assets/The Square/Base_square_blue.svg",
       "bytes": 672,
@@ -52,7 +52,7 @@
     },
     {
       "file": "usdc.svg",
-      "source": "Publisher brand archive (see brandPage)",
+      "source": "https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/Pressroom/brandkit/logo-downloads/usdc.zip",
       "brandPage": "https://www.circle.com/pressroom#brandkit",
       "archiveMember": "Token Logo/USDC Token.svg",
       "bytes": 1309,
