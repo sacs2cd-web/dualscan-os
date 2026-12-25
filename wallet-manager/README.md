@@ -10,20 +10,22 @@ The app opens locally from your drive. The ZIP contains the viewer, instructions
 
 ## Open a backup
 
-1. Extract the ZIP on your computer. Verify the files using the instructions below.
-2. Place `00 - Open Wallet Manager.html` at the top level of your Dualscan™ USB-C drive, beside your encrypted `.db` backups. Keep the drive’s original name and the HTML filename. Keep a separate copy of your backups.
-3. Open the local HTML in a current desktop version of Chrome or Edge. Choose **Open existing .db file backup** and then **Select USB-C drive**.
-4. Choose the drive itself and allow read access. The browser dims individual files while it asks for a folder. Back in Wallet Manager, click the desired `.db` filename and enter its original password.
-5. Compare the displayed addresses against your own trusted records before use.
+1. Extract the ZIP on your computer and verify it using the instructions below.
+2. Place `00 - Open Wallet Manager.html` beside your encrypted `.db` backups on the USB-C drive. **Any drive name works.** Keep the original HTML filename. If upgrading, replace only the HTML file. Leave your backups in place and keep a separate copy of them.
+3. Open the local HTML in a browser that supports folder access. Choose **Open existing .db file backup** and then **Select USB-C drive**.
+4. Choose the folder containing both the HTML and the backup. On Android, open the HTML from Files in Chrome, tap **Use this folder**, and allow read access. The browser may display a storage ID. Individual files can appear dimmed while you choose the folder.
+5. Back in Wallet Manager, tap the desired `.db` filename and enter its original password. Compare the displayed addresses with your trusted records before use.
 
-For a new backup, choose **Full Local Backup**, then **Save to USB-C**. Allow write access to the intended drive and wait for verification. The folder check uses the drive name and the HTML file. It cannot authenticate the physical device.
+For a new backup, choose **Full Local Backup**, then **Save to USB-C**. Allow write access to the intended folder and wait for verification. The app checks the matching viewer file and reads back the saved backup. It does not identify the physical device or require a particular label.
+
+If the browser cannot grant folder access, try desktop Chrome or Edge. Android folder selection has been tested with simulated file handles. A physical phone restore is still unconfirmed.
 
 ## Verify the download
 
 The SHA-256 of `00 - Open Wallet Manager.html` is
 
 ```text
-595eab8ffb83e40ee226ca9dc9f4a149ed367a1eb27d5d4b38b083fb4166a331
+27e11a5b14e6024ad9ba17fa7ba88f1d4e7ebe9dd22308d57271829ffc774047
 ```
 
 From the extracted folder, run `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux. On Windows, use PowerShell `Get-FileHash -Algorithm SHA256 -LiteralPath '.\00 - Open Wallet Manager.html'` and compare the result with the value above.
