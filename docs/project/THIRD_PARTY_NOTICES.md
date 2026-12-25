@@ -2,7 +2,7 @@
 
 Dualscan™ OS community distribution documentation — October 2026.
 
-The [Dualscan OS Community & Commercial License](LICENSE) covers only material its Licensor owns or is authorized to license. Android, Samsung software, independently licensed applications, libraries, artwork and online services retain their own terms. The Core OEM Component Manifest identifies the composition of the original distribution; it does not relicense upstream software or restrict rights granted directly by its upstream license.
+The [Dualscan LLC Non-Commercial License](LICENSE) covers only material its Licensor owns or is authorized to license. Android, Samsung software, independently licensed applications, libraries, artwork and online services retain their own terms. The Core OEM Component Manifest identifies the composition of the original distribution; it does not relicense upstream software or restrict rights granted directly by its upstream license.
 
 This repository publishes project documentation and selected presentation images. It does not publish the personal Smart Switch backup, firmware, APK binaries, account records, private messages, wallet secrets, ecosystem keys or signing keys. Package and version records are in [CORE_OEM_COMPONENTS.md](CORE_OEM_COMPONENTS.md); standalone installer metadata is not a cryptographic verification of encrypted Smart Switch payloads.
 

@@ -1,81 +1,65 @@
-# DUALSCAN OS COMMUNITY & COMMERCIAL LICENSE
+# Dualscan LLC Non-Commercial License
 
-**Version 1.0 — October 2026**
+**Version 1.0 · Effective December 25, 2026**
 
-Copyright © 2026 Dualscan LLC. All rights reserved.
+Copyright © 2026 Dualscan LLC. All rights reserved except as expressly granted below.
 
-### 1. Worldwide License Grant
+## 1. Scope and grant
 
-The Licensor grants any individual, developer, organization, or commercial entity a worldwide, non-exclusive, royalty-free license to use, reproduce, modify, customize, and distribute Dualscan OS and derivative distributions, subject to the conditions of this License.
+This license covers Dualscan LLC’s original material in Dualscan™ OS and the standalone Digital Debit® Wallet Manager distributed with this license. “Software” means that material, including the corresponding documentation, application code and distribution images. Section 8 identifies exclusions.
 
-This grant applies to personal, educational, research, nonprofit, and commercial applications.
+Dualscan LLC grants you a worldwide, non-exclusive, royalty-free license to use, reproduce, modify and distribute the Software solely for non-commercial purposes, subject to these terms. A non-commercial purpose is one that is not directed toward commercial advantage or monetary compensation. Examples include personal use, independent study and free community projects that meet that condition.
 
-### 2. Authorized Derivative Distributions
+## 2. Non-commercial editions
 
-Licensees may create and distribute derivative versions of Dualscan OS, including customized operating system images, device-specific builds, and commercial OEM distributions.
+You may create and share non-commercial editions at no charge. You may add applications, themes, interfaces and hardware support for which you have the necessary rights. You must comply with Sections 3–9. Sections 3–5 apply to Dualscan OS distributions and their derivatives, including device images. They do not require you to include the OS when sharing the standalone Wallet Manager.
 
-Permitted customization includes:
+## 3. Core OEM components
 
-- Adding proprietary or open-source applications.
-- Adding custom interfaces, themes, and branding.
-- Integrating additional hardware and software functionality.
-- Modifying non-protected system components.
-- Distributing customized images commercially without payment of licensing royalties.
+Each redistributed Dualscan OS image must preserve the Core OEM Components identified in the Core OEM Component Manifest supplied with that release. You may not remove, disable, replace, conceal or materially impair a protected component in a distributed image without prior written authorization from Dualscan LLC.
 
-### 3. Mandatory Preservation of Core OEM Components
+## 4. Home-screen tray
 
-Every redistributed or derivative Dualscan OS image must preserve the Core OEM Components supplied in the original licensed distribution.
+Keep every designated tray application installed, accessible and visible in its designated position in the delivered distribution. You may add launchers and other applications if they preserve the mandatory tray and access to its applications.
 
-Core OEM Components include the applications, configurations, system services, and home-screen tray applications expressly identified in the Licensor's published Core OEM Component Manifest.
+## 5. Operational integrity
 
-Licensees shall not remove, disable, replace, conceal, or materially impair these components in distributed derivatives without prior written authorization.
+Additional applications, services and customizations must not intentionally interfere with the protected components. These distribution conditions do not limit ordinary end-user control of a lawfully acquired device after delivery.
 
-### 4. Home-Screen Tray Preservation
+## 6. Commercial use and product distribution
 
-All mandatory Dualscan OS OEM applications originally designated for the home-screen tray must remain installed, accessible, and visibly represented in their designated tray positions in every redistributed derivative.
+**All commercial use and distribution require a separate written commercial license from Dualscan LLC in advance.**
 
-Licensees may add applications or additional launchers, provided that such modifications do not remove, conceal, or interfere with the mandatory OEM tray applications.
+Without that license, you may not distribute the Software, in whole or in part, in original or modified form, on, in, with or as part of any commercial portable storage product or commercial computer product. This restriction applies to manufacturers, OEMs, ODMs, integrators, resellers, distributors and anyone else supplying the product.
 
-### 5. Operational Integrity
+- Portable storage products include USB and USB-C drives, memory cards, external SSDs, portable hard drives and removable installation or recovery media.
+- Computer products include desktops, laptops, tablets, phones, workstations, servers, embedded computers and other computing devices.
+- Distribution includes preloading, bundling, installing for delivery, shipping a system or recovery image, or supplying the Software as a product download or update. It includes products offered for sale, lease, rental, subscription, commercial promotion or other commercial supply.
 
-Additional applications, services, and customizations must not intentionally interfere with the intended operation of the protected Dualscan OS OEM applications.
+This requirement applies even if the Software is free, the hardware is given away for promotion, or no separate software fee appears on an invoice. A person may still copy the Software onto their own lawfully acquired device or drive for non-commercial use.
 
-This requirement applies to derivative distributions as delivered and does not prohibit ordinary end-user control over a lawfully acquired device.
+To request a commercial license, contact Dualscan LLC at sa.cs2cd@gmail.com with the product, intended use, distribution channels and expected volume. A request alone does not grant permission.
 
-### 6. Commercial Rights
+## 7. Notices and attribution
 
-Commercial use, distribution, resale, and incorporation into commercial products are permitted without royalties under this License.
+Include a complete copy of this license and all applicable copyright, attribution and third-party notices with every copy you distribute. Identify the original distribution. Clearly label any modified edition and describe its changes. Do not represent a modified edition as an official Dualscan LLC release.
 
-No separate commercial license is required for activities that comply with these terms.
+## 8. Separate rights and exclusions
 
-### 7. Notices and Attribution
+This license applies only to material that Dualscan LLC owns or has authority to license under these terms. Third-party material and components distributed under separate licenses retain their own terms. This includes software libraries, fonts and open-source components. Nothing in this license restricts rights independently granted under those licenses or rights that applicable law reserves to you. Your personal data and wallet backups are outside the scope of this license.
 
-All derivative distributions must retain the applicable Dualscan OS copyright notices, license notices, and identification of the original distribution.
+## 9. Trademarks
 
-Modified distributions must identify themselves as derivatives and disclose their modifications.
+You may identify the origin of the Software accurately. This license grants no additional trademark, logo, endorsement or certification rights. Obtain any required permissions from the applicable rights holders.
 
-### 8. Third-Party Components
+## 10. Termination
 
-This License applies only to intellectual property that the Licensor owns or is authorized to license.
+Rights granted under this license terminate upon a material violation that remains uncured for 30 days after written notice from Dualscan LLC. The cure period does not authorize any commercial activity outside the grant. Independently licensed rights remain subject to their own terms.
 
-Third-party software, including Android Open Source Project components and other separately licensed packages, remains governed by its respective licenses.
+## 11. Disclaimer
 
-Nothing in this License overrides rights granted by applicable third-party open-source licenses.
+To the maximum extent permitted by applicable law, the Software is provided “as is” without warranties of any kind, including merchantability, fitness for a particular purpose or non-infringement. To the same extent, Dualscan LLC disclaims liability for damages arising from use or distribution of the Software.
 
-### 9. Trademarks
+## 12. Acceptance
 
-This License does not independently grant rights to use Dualscan OS trademarks or logos beyond identifying the origin of licensed software. Additional trademark permissions require authorization from the relevant rights holder.
-
-### 10. Termination
-
-Rights granted under this License terminate upon material violation of its conditions if the violation is not cured within 30 days after written notice.
-
-Termination does not extinguish rights independently granted under applicable third-party licenses.
-
-### 11. Disclaimer
-
-To the maximum extent permitted by applicable law, the software is provided "AS IS," without warranties of any kind. The Licensor disclaims liability for damages arising from its use or distribution.
-
-### 12. Acceptance
-
-By exercising the rights granted under this License, a licensee agrees to comply with its applicable conditions.
+By exercising rights granted under this license, you agree to its conditions. If you do not agree, you may not exercise those rights under this license.

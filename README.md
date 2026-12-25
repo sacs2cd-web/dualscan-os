@@ -4,6 +4,14 @@
 
 ![Dualscan OS USB-C edition](docs/assets/dualscan-usb-c.png)
 
+**[Non-commercial use](LICENSE)** · Commercial use and distribution require a separate written license from Dualscan LLC.
+
+## Digital Debit® Wallet Manager
+
+[Download Wallet Manager for USB-C](https://github.com/sacs2cd-web/dualscan-os/raw/refs/heads/main/wallet-manager/Dualscan-Wallet-Manager-2026-12-25.zip) · [Setup and checksums](wallet-manager/)
+
+Open the standalone HTML from your Dualscan™ USB-C drive. Select the drive first, then choose an encrypted `.db` backup inside the viewer. Keep the viewer and your backups separate from `SmartSwitchBackup2`.
+
 ## Restore from USB-C
 
 1. On this repository, choose **Code → Download ZIP**. GitHub creates the archive; the restore folder is committed directly, not supplied as a prebuilt ZIP.
@@ -65,7 +73,7 @@ The current standalone Diamond Player uses an independent native PCM engine. Whe
 
 The standalone offline player is separate from the earlier Tidal WebView/Decent experiment. The app’s route checks do not constitute an independent physical DAC digital-output measurement. See [Android’s preferred mixer specification](https://source.android.com/docs/core/audio/preferred-mixer-attr).
 
-### Share Lite: private and commercial exchange
+### Share Lite file exchange
 
 Install [Dualscan Share Lite 1.1.1](https://github.com/sacs2cd-web/dualscan-os/raw/refs/heads/main/USTFD%20USPS%20CRADA%20APPS%20Oct%202026/Dualscan-Share-Lite-1.1.1.apk) from the separate OEM app folder when needed. Companion APK filenames and standalone versions do not establish the versions inside the encrypted Smart Switch payload.
 
@@ -73,15 +81,17 @@ Create encrypted `.diamond` files from accessible local music, video, photos and
 
 Use an optional password for private recipient access. Password-free mode supports offline interchange among compatible Dualscan apps through their shared application key; it is not user-exclusive access control. Supported media plays in Diamond without public loose-file extraction. Documents can be carried encrypted even when the player cannot render their format.
 
-Personal collections, private handoffs, artwork, albums, educational material and authorized commercial content packages can be exchanged. Encryption does not itself grant content rights or implement payment, revocation or DRM enforcement.
+Share personal collections, artwork, albums and educational material only when you have the necessary rights. Encryption grants no distribution rights. Commercial use of Dualscan OS requires separate written permission from Dualscan LLC.
 
 **Upcoming OEM device:** integrated app and PWA sharing is planned for the forthcoming OEM device. The current **Lite** release excludes APK/application packages, installed-app inventories and private app data.
 
-## Community and commercial redistribution
+## Non-commercial use and redistribution
 
-Dualscan LLC’s [Dualscan OS Community & Commercial License v1.0](LICENSE) grants worldwide, non-exclusive, royalty-free use, customization and distribution of the intellectual property within its licensed scope. Personal, educational, nonprofit and commercial editions are permitted. **No separate commercial license or royalty is required for compliant use.**
+The [Dualscan LLC Non-Commercial License](LICENSE) permits worldwide non-commercial use, customization and free redistribution of the covered Dualscan OS and Wallet Manager materials.
 
-Redistributed derivatives must preserve the protected components, operational behavior and five designated dock positions in [CORE_OEM_COMPONENTS.md](CORE_OEM_COMPONENTS.md). Retain the copyright/license notices, identify the derivative and disclose modifications. Additional trademark permissions are separate. Third-party rights and open-source permissions are preserved under Section 8; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+**Commercial use and distribution require a separate written commercial license from Dualscan LLC.** This includes distribution on or with any commercial portable storage product or commercial computer product, even if the software is included at no extra charge. [Request a commercial license](mailto:sa.cs2cd@gmail.com?subject=Dualscan%20OS%20commercial%20license).
+
+Redistributed OS images must preserve the protected components, their operation and the five designated dock positions in [CORE_OEM_COMPONENTS.md](CORE_OEM_COMPONENTS.md). Include the license and attribution notices, identify derivatives and disclose modifications. Third-party components retain their own terms. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ### Encryption when exporting a derivative
 
@@ -125,7 +135,7 @@ The supplied Smart Switch restore timestamp is `1792990163950`; original encrypt
 
 ## Project files
 
-- [LICENSE](LICENSE) — supplied community/commercial terms, Dualscan LLC.
+- [LICENSE](LICENSE) — Dualscan LLC Non-Commercial License.
 - [CORE_OEM_COMPONENTS.md](CORE_OEM_COMPONENTS.md) — protected packages, services, settings contracts and dock positions.
 - [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [legal/](legal/) — component-specific rights and retained notices.
 - [RESTORE.md](RESTORE.md) — USB-C restore and derivative encryption guide.

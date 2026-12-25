@@ -2,7 +2,7 @@
 
 Manifest version 1.4 · October 26, 2026
 
-This document identifies the Core OEM Components referenced by sections 3–5 of the [Dualscan OS Community & Commercial License](LICENSE). The machine-readable inventory is [manifests/core-oem-v1.json](manifests/core-oem-v1.json).
+This document identifies the Core OEM Components referenced by sections 3–5 of the [Dualscan LLC Non-Commercial License](LICENSE). The machine-readable inventory is [manifests/core-oem-v1.json](manifests/core-oem-v1.json).
 
 The required dock below reflects the project owner’s October 22 correction and supplied home-screen screenshots. It replaces the earlier tray order. The distribution contains the owner-supplied October 26 Smart Switch image, including the Bishiki DRAW package container. Current standalone OEM package versions and hashes are listed separately in [manifests/oem-apk-release.json](manifests/oem-apk-release.json); retained historical component evidence is identified separately in the core JSON inventory. The base APKs and primary application manifest inside the supplied Smart Switch backup are encrypted. Accordingly, standalone versions and hashes are **reference artifacts, not cryptographically verified versions of the encrypted backup**. The supplied Smart Switch folder is published intact and as-is. Its exact payloads remain the restore source; independent standalone references do not substitute for them.
 
